@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reservas - restaurante</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Reservas - restaurante</h1>
+      <div id="message" aria-live="polite"></div>
+    </header>
+
+    <main>
+      <section class="controls">
+        <div class="filters">
+          <input id="filter-client" placeholder="Buscar por cliente" />
+          <input id="filter-mesa" placeholder="Número da mesa" />
+          <select id="filter-status">
+            <option value="">Todos os status</option>
+            <option value="reservado">Reservado</option>
+            <option value="ocupado">Ocupado</option>
+            <option value="finalizado">Finalizado</option>
+            <option value="cancelado">Cancelado</option>
+          </select>
+          <input id="filter-date" type="date" />
+          <button id="btn-refresh">Atualizar</button>
+        </div>
+        <div class="actions">
+          <button id="btn-new">Nova reserva</button>
+        </div>
+      </section>
+
+      <section class="layout">
+        <div class="map-wrapper">
+          <h2>Mapa de mesas</h2>
+          <div id="map" class="map" aria-label="Mapa das mesas"></div>
+        </div>
+
+        <div class="list-wrapper">
+          <h2>Listagem de reservas</h2>
+          <div id="reservas-list"></div>
+        </div>
+      </section>
+
+      <div
+        id="reservation-modal"
+        class="modal hidden"
+        role="dialog"
+        aria-modal="true"
+      >
+        <form id="reservation-form" class="modal-content">
+          <h3 id="form-title">Nova reserva</h3>
+          <input type="hidden" id="res-id" />
+          <label
+            >Nome do cliente<br /><input id="nomeCliente" required
+          /></label>
+          <label>Contato<br /><input id="contatoCliente" required /></label>
+          <label>Mesa<br /><select id="numeroMesa" required></select></label>
+          <input type="hidden" id="mesaId" />
+          <label
+            >Quantidade de pessoas<br /><input
+              id="quantidadePessoas"
+              type="number"
+              min="1"
+              required
+          /></label>
+          <label
+            >Data e hora<br /><input
+              id="dataHoraReserva"
+              type="datetime-local"
+              required
+          /></label>
+          <label
+            >Duração (min)<br /><input
+              id="duracaoReserva"
+              type="number"
+              value="90"
+              required
+          /></label>
+          <label>Observações<br /><textarea id="observacoes"></textarea></label>
+          <label
+            >Status<br />
+            <select id="status">
+              <option value="reservado">reservado</option>
+              <option value="ocupado">ocupado</option>
+              <option value="finalizado">finalizado</option>
+              <option value="cancelado">cancelado</option>
+            </select>
+          </label>
+          <div class="modal-actions">
+            <button type="submit" id="save">Salvar</button>
+            <button type="button" id="cancel">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script src="/script.js"></script>
+  </body>
+</html>

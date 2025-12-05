@@ -1,0 +1,193 @@
+:root {
+  --green: #4caf50;
+  --yellow: #ffeb3b;
+  --red: #f44336;
+  --bg: #f6f6f8;
+  --card: #fff;
+  --muted: #666;
+}
+* {
+  box-sizing: border-box;
+  font-family: Segoe UI, Roboto, Arial, sans-serif;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #222;
+}
+header {
+  background: #2b2f3a;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 18px;
+}
+#message {
+  font-size: 14px;
+}
+.controls {
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.filters input,
+.filters select {
+  margin-right: 8px;
+  padding: 6px 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.actions button,
+.filters button {
+  padding: 8px 12px;
+  border: none;
+  background: #1976d2;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.layout {
+  display: flex;
+  gap: 20px;
+  padding: 0 20px 40px;
+}
+.map-wrapper {
+  flex: 1;
+}
+.list-wrapper {
+  flex: 1;
+}
+.map {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 12px;
+  padding: 12px;
+  background: var(--card);
+  border-radius: 6px;
+}
+.mesa {
+  height: 80px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  position: relative;
+  color: #111;
+}
+.mesa .num {
+  font-weight: 700;
+  font-size: 18px;
+}
+.mesa.available {
+  background: linear-gradient(180deg, #76d275, var(--green));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.mesa.reserved {
+  background: linear-gradient(180deg, #ffef8a, var(--yellow));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.mesa.occupied {
+  background: linear-gradient(180deg, #ff9b9b, var(--red));
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.reserva {
+  background: var(--card);
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  border-left: 4px solid #1976d2;
+}
+.reserva .meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+.reserva .cliente {
+  margin-top: 6px;
+}
+.reserva .actions {
+  margin-top: 8px;
+}
+.reserva button {
+  margin-right: 6px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal.hidden {
+  display: none;
+}
+.modal-content {
+  background: var(--card);
+  padding: 16px;
+  border-radius: 8px;
+  width: 360px;
+  max-width: 95%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.modal-content label {
+  font-size: 13px;
+  color: #333;
+}
+.modal-content input,
+.modal-content select,
+.modal-content textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+.modal-actions button {
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+.modal-actions #save {
+  background: #2e7d32;
+  color: #fff;
+}
+.modal-actions #cancel {
+  background: #9e9e9e;
+  color: #fff;
+}
+
+/* message types */
+#message.success {
+  color: var(--green);
+}
+#message.error {
+  color: var(--red);
+}
+
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+  }
+  .map {
+    grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  }
+}

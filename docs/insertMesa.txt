@@ -1,0 +1,5 @@
+curl -X POST http://localhost:3000/api/mesas -H "Content-Type: application/json" -d "{\"numero\": 1,\"capacidade\": 2,\"localizacao\": \"varanda\"}"
+
+curl -X POST http://localhost:3000/api/mesas -H "Content-Type: application/json" -d "{\"numero\": 2,\"capacidade\": 10,\"localizacao\": \"salão\"}"
+ 
+curl -X POST http://localhost:3000/api/mesas -H "Content-Type: application/json" -d "{\"numero\": 3,\"capacidade\": 25,\"localizacao\": \"área interna\"}"
